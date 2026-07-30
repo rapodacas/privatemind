@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrivateMind — Build Plan</title>
+<style>
+  :root {
+    --ink:#0f172a; --slate:#1e293b; --muted:#64748b; --line:#e2e8f0;
+    --bg:#ffffff; --panel:#f8fafc; --accent:#10b981; --accent-dark:#059669; --code:#f1f5f9;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; color:var(--ink); background:var(--panel); line-height:1.65; }
+  .topbar { background:linear-gradient(160deg,#0f172a,#1e293b); color:#fff; padding:22px 24px; }
+  .topbar .wrap { max-width:900px; margin:0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .topbar h1 { font-size:1.15rem; font-weight:700; margin:0; }
+  .topbar .dot { color:#6ee7b7; }
+  .topbar a { color:rgba(255,255,255,.8); text-decoration:none; font-size:.9rem; font-weight:600; }
+  .topbar a:hover { color:#fff; }
+  .topbar .spacer { flex:1; }
+  main { max-width:900px; margin:24px auto; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:36px 44px; }
+  #md h1 { font-size:1.9rem; letter-spacing:-.5px; margin:0 0 6px; }
+  #md h2 { font-size:1.35rem; color:var(--ink); margin:34px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--accent); display:inline-block; }
+  #md h3 { font-size:1.08rem; color:var(--accent-dark); margin:22px 0 8px; }
+  #md p { color:var(--slate); margin:12px 0; }
+  #md em { color:var(--muted); }
+  #md a { color:var(--accent-dark); }
+  #md hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+  #md table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.93rem; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  #md th,#md td { padding:10px 13px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  #md th { background:var(--ink); color:#fff; font-weight:600; }
+  #md tr:nth-child(even) td { background:var(--panel); }
+  #md td:first-child { color:var(--muted); }
+  #md code { background:var(--code); padding:2px 6px; border-radius:5px; font-size:.88em; font-family:ui-monospace,Consolas,monospace; }
+  #md pre { background:var(--ink); color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow-x:auto; }
+  #md pre code { background:none; color:inherit; padding:0; font-size:.85rem; line-height:1.5; }
+  #md blockquote { margin:16px 0; padding:12px 18px; background:#ecfdf5; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; color:#065f46; }
+  #md ul,#md ol { padding-left:22px; color:var(--slate); }
+  #md li { margin:5px 0; }
+  #md strong { color:var(--ink); }
+  .loading { color:var(--muted); }
+  @media (max-width:640px){ main{ padding:22px; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <span class="dot">🔒</span>
+    <h1>PrivateMind — Build Plan</h1>
+    <span class="spacer"></span>
+    <a href="index.html">← Back to site</a>
+    <a href="BUILD.md">Raw .md</a>
+  </div>
+</div>
+<main>
+  <div id="md"><p class="loading">Loading build plan…</p></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  fetch('BUILD.md?' + Date.now())
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(md => { document.getElementById('md').innerHTML = marked.parse(md); })
+    .catch(err => {
+      document.getElementById('md').innerHTML =
+        '<p class="loading">Could not load <code>BUILD.md</code> (' + err.message +
+        '). This page renders the plan when served over http (e.g. GitHub Pages); ' +
+        'opening it directly from disk may block the fetch — view <a href="BUILD.md">the raw file</a> instead.</p>';
+    });
+</script>
+</body>
+</html>
