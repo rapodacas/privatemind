@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrivateMind — a private AI that knows your business</title>
+<style>
+  :root {
+    --ink: #0f172a; --slate: #1e293b; --muted: #64748b; --line: #e2e8f0;
+    --bg: #ffffff; --panel: #f8fafc; --accent: #10b981; --accent-dark: #059669;
+    --warn: #b45309; --warnbg: #fffbeb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent-dark); }
+
+  .hero { background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%); color: #fff; text-align: center; padding: 72px 24px 60px; }
+  .lock { display:inline-flex; align-items:center; gap:8px; background: rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.35); padding:6px 14px; border-radius:999px; font-size:0.82rem; font-weight:600; margin-bottom:18px; }
+  .hero h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+  .hero .tag { font-size: 1.2rem; opacity: 0.9; margin-top: 14px; }
+  .hero .sub { font-size: 1rem; opacity: 0.72; max-width: 600px; margin: 14px auto 0; }
+
+  section { padding: 52px 0; }
+  section:nth-of-type(even) { background: var(--panel); }
+  h2 { font-size: 1.55rem; color: var(--ink); letter-spacing: -0.3px; margin-bottom: 18px; }
+  h2 .em { color: var(--accent-dark); }
+  p { margin-bottom: 14px; color: var(--slate); }
+  .lead { font-size: 1.08rem; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card h3 { font-size: 1.05rem; color: var(--ink); margin-bottom: 8px; }
+  .card p { font-size: 0.95rem; margin: 0; color: var(--muted); }
+
+  .privacy { background: var(--ink); color: #e2e8f0; border-radius: 16px; padding: 30px; margin: 8px 0; }
+  .privacy h2 { color: #fff; }
+  .privacy .big { font-size: 1.25rem; font-weight: 700; color: #6ee7b7; margin: 4px 0 16px; }
+  .privacy p { color: #cbd5e1; }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; background: var(--bg); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.95rem; vertical-align: top; }
+  th { background: var(--ink); color: #fff; font-weight: 600; }
+  td:first-child { font-weight: 600; color: var(--slate); width: 26%; }
+  .rec { background: #ecfdf5; }
+  .rec td:nth-child(3) { color: var(--accent-dark); font-weight: 600; }
+  .yes { color: var(--accent-dark); font-weight: 700; }
+  .warnrow { color: var(--warn); }
+
+  .flow { list-style: none; counter-reset: s; margin: 18px 0; }
+  .flow li { counter-increment: s; position: relative; padding: 14px 16px 14px 54px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
+  .flow li::before { content: counter(s); position: absolute; left: 14px; top: 14px; width: 28px; height: 28px; background: var(--accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+  .flow li strong { color: var(--ink); }
+
+  .callout { background: var(--warnbg); border-left: 4px solid var(--warn); border-radius: 0 10px 10px 0; padding: 16px 20px; color: #78350f; font-size: 0.95rem; margin: 18px 0; }
+
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+  .tier { border: 1px solid var(--line); border-radius: 14px; padding: 24px; background: var(--bg); text-align: center; }
+  .tier.mid { border: 2px solid var(--accent); box-shadow: 0 8px 24px rgba(16,185,129,0.12); }
+  .tier .name { font-weight: 700; color: var(--ink); }
+  .tier .price { font-size: 1.9rem; font-weight: 800; color: var(--ink); margin: 8px 0 2px; }
+  .tier .price span { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+  .tier .who { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .tier ul { list-style: none; text-align: left; margin-top: 12px; }
+  .tier li { font-size: 0.9rem; padding: 6px 0 6px 22px; position: relative; color: var(--slate); border-bottom: 1px solid var(--line); }
+  .tier li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent-dark); font-weight: 700; }
+
+  .cta { background: linear-gradient(160deg, #0f172a, #1e293b); color: #fff; text-align: center; padding: 56px 24px; }
+  .cta h2 { color: #fff; }
+  .cta p { color: rgba(255,255,255,0.82); max-width: 520px; margin: 0 auto 22px; }
+  .btn { display: inline-block; background: var(--accent); color: #04241a; text-decoration: none; padding: 14px 34px; border-radius: 10px; font-weight: 700; }
+  .btn:hover { background: var(--accent-dark); color:#fff; }
+
+  footer { text-align: center; padding: 26px; color: var(--muted); font-size: 0.82rem; }
+  @media (max-width: 680px) { .cols, .tiers { grid-template-columns: 1fr; } .hero h1 { font-size: 2rem; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="lock">🔒 Your data never leaves your machine</div>
+    <h1>A private AI that actually knows your business</h1>
+    <div class="tag">Ask it anything. Your files, notes, and records — unified into one brain you can talk to.</div>
+    <div class="sub">Built for owners who won't hand their business to a chatbot in the cloud. Your knowledge stays on your hardware, under your control.</div>
+  </div>
+</div>
+
+<!-- Problem -->
+<section>
+<div class="wrap">
+  <h2>Your business runs on knowledge that's <span class="em">trapped</span></h2>
+  <p class="lead">Contracts, invoices, vendor lists, SOPs, emails, the answers only you remember — scattered across folders, inboxes, and your own head. When you need something, you dig. When you're out, it's lost.</p>
+  <p>And the popular fix makes it worse: paste it all into ChatGPT, and it forgets you tomorrow — after your private business data has already been sent to someone else's servers.</p>
+</div>
+</section>
+
+<!-- Solution -->
+<section>
+<div class="wrap">
+  <h2>One private brain that remembers everything</h2>
+  <p class="lead">PrivateMind turns your business's scattered knowledge into a single, searchable memory an AI can answer from — instantly. "What did we quote the Hendersons?" "Pull every invoice over $5k from Q2." "Summarize our agreement with that supplier." It knows, because it's <em>your</em> data — and it stays yours.</p>
+  <div class="cols">
+    <div class="card"><h3>It knows you</h3><p>Trained on your documents, notes, and records — not a generic model that forgets you every session.</p></div>
+    <div class="card"><h3>It stays home</h3><p>Your knowledge base is stored locally, on your own machine or a small box in your office. We never upload it.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- PRIVACY — the crystal-clear section -->
+<section>
+<div class="wrap">
+  <div class="privacy">
+    <h2>Where your data lives — in plain English</h2>
+    <div class="big">Your knowledge base is stored locally. Full stop.</div>
+    <p>The brain — every document, note, and record you feed it — sits <strong>on your own hardware</strong>. It is never uploaded to us, never stored on our servers, never mixed with anyone else's. You own the files; you can unplug them anytime.</p>
+    <p>The only question is <strong>which AI answers your questions</strong>, and you choose:</p>
+  </div>
+
+  <table>
+    <tr><th>Mode</th><th>How private</th><th>Speed &amp; smarts</th></tr>
+    <tr>
+      <td>Fully local AI<br><span style="font-weight:400;color:var(--muted)">(local LLM on your machine)</span></td>
+      <td><span class="yes">Airtight.</span> Nothing ever leaves your device — not even your questions.</td>
+      <td>Slower and not as sharp as a frontier model &mdash; and to run one that's genuinely productive you need a <strong>capable (and costly) machine</strong>. Best reserved for your most sensitive material.</td>
+    </tr>
+    <tr class="rec">
+      <td>Your Claude or Codex<br><span style="font-weight:400;color:var(--muted)">(recommended)</span></td>
+      <td>Very private, not airtight. Your data <em>stays stored locally</em>; only the <strong>small slice relevant to a question</strong> is sent — through <strong>your own</strong> Claude/Codex subscription — to compose the answer, then it's gone.</td>
+      <td class="rec">Fast and genuinely smart. What most people will actually want to use day to day.</td>
+    </tr>
+  </table>
+
+  <div class="callout">
+    <strong>We won't pretend cloud AI is perfectly private.</strong> In the recommended mode, the snippet you ask about does pass through Anthropic's or OpenAI's model at the moment you ask — but it's <strong>your account, your subscription</strong>, only the queried slice, and your full knowledge base never leaves your machine. The fully-local mode gives you total privacy — but it's either <strong>too slow on ordinary hardware, or needs an expensive machine</strong> to run well, which is why most businesses reserve it for their most sensitive data and use the fast mode for everything else.
+  </div>
+  <p style="font-size:0.9rem;color:var(--muted)">Note: the fast mode uses <strong>your own Claude or Codex subscription</strong> (we help you set it up — you own the account). Pure local-only avoids the subscription, but trades away speed unless you invest in serious (expensive) hardware.</p>
+</div>
+</section>
+
+<!-- Security architecture -->
+<section>
+<div class="wrap">
+  <h2>The security architecture — <span class="em">defense in depth</span></h2>
+  <p class="lead">Most "AI for your business" tools ship your data to the cloud and hope you don't ask. We do the opposite: your raw knowledge stays behind your firewall, and only a scrubbed, minimal slice is ever used for reasoning.</p>
+
+  <!-- Pipeline -->
+  <div style="margin:22px 0;">
+    <div style="border:2px solid var(--accent); border-radius:14px; padding:20px 20px 8px; background:#ecfdf5; position:relative;">
+      <div style="position:absolute; top:-11px; left:18px; background:var(--accent-dark); color:#fff; font-size:0.72rem; font-weight:700; letter-spacing:0.5px; padding:3px 12px; border-radius:999px;">🔒 BEHIND YOUR FIREWALL — YOUR SERVER</div>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+        <div style="background:#fff; border:1px solid #a7f3d0; border-radius:9px; padding:11px 14px; font-size:0.93rem;"><strong>1 · Your question</strong> — asked on your own machine.</div>
+        <div style="background:#fff; border:1px solid #a7f3d0; border-radius:9px; padding:11px 14px; font-size:0.93rem;"><strong>2 · Local model finds the slice</strong> — retrieval over your knowledge base; only what's relevant is pulled.</div>
+        <div style="background:#fff; border:1px solid #a7f3d0; border-radius:9px; padding:11px 14px; font-size:0.93rem;"><strong>3 · Local redaction + tokenization</strong> — names, numbers, and identifiers are swapped for placeholders <em>before</em> anything can leave.</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; color:var(--warn); font-weight:700; font-size:0.9rem; padding:12px 0;">↓ &nbsp;only a scrubbed, tokenized slice crosses the line&nbsp; ↓</div>
+
+    <div style="border:1px dashed #94a3b8; border-radius:14px; padding:20px; background:#f1f5f9; position:relative;">
+      <div style="position:absolute; top:-11px; left:18px; background:var(--slate); color:#fff; font-size:0.72rem; font-weight:700; letter-spacing:0.5px; padding:3px 12px; border-radius:999px;">☁️ THE CLOUD</div>
+      <div style="font-size:0.93rem; color:var(--slate); margin-top:6px;"><strong>4 · Claude reasons over the placeholders</strong> — using <strong>your own API key</strong>. Anthropic <strong>does not train on your data</strong> and can run <strong>zero data retention</strong>. It never sees your real names, numbers, or your full knowledge base.</div>
+    </div>
+
+    <div style="text-align:center; color:var(--accent-dark); font-weight:700; font-size:0.9rem; padding:12px 0;">↑ &nbsp;answer returns&nbsp; ↑</div>
+
+    <div style="border:2px solid var(--accent); border-radius:14px; padding:16px 20px; background:#ecfdf5;">
+      <div style="background:#fff; border:1px solid #a7f3d0; border-radius:9px; padding:11px 14px; font-size:0.93rem;"><strong>5 · Local re-hydration</strong> — your real values are put back into the answer, on your machine. You see the full result; the cloud never did.</div>
+    </div>
+  </div>
+  <p style="text-align:center; font-weight:700; color:var(--ink);">Your raw knowledge base never moves.</p>
+
+  <!-- Tokenization example -->
+  <h2 style="font-size:1.2rem; margin-top:36px;">What "scrubbed" actually looks like</h2>
+  <table>
+    <tr><th>Stage</th><th>What it says</th></tr>
+    <tr><td>You ask</td><td>"What did we quote <strong>John Smith</strong> for the <strong>Harbor Blvd</strong> remodel?"</td></tr>
+    <tr class="rec"><td>What leaves your machine</td><td>"What did we quote <strong>PERSON_1</strong> for the <strong>PROJECT_1</strong> remodel?" <span style="color:var(--muted)">(+ the scrubbed snippet)</span></td></tr>
+    <tr><td>Claude replies</td><td>"PERSON_1 was quoted <strong>AMT_1</strong> on <strong>DATE_1</strong>…"</td></tr>
+    <tr><td class="yes">You see (re-hydrated)</td><td>"John Smith was quoted <strong>$48,200</strong> on <strong>April 12</strong>…"</td></tr>
+  </table>
+
+  <!-- Privacy dial -->
+  <h2 style="font-size:1.2rem; margin-top:32px;">You set the dial</h2>
+  <p>There's an honest trade-off, and you control it: the more the local model scrubs and abstracts before handing off, the more private you are — and the less the cloud can help. Keep your most sensitive records <strong>local-only</strong>, tokenize the middle, and send routine questions straight through. One dial, your call, per data type.</p>
+
+  <div class="callout" style="background:#ecfdf5; border-left-color:var(--accent); color:#065f46;">
+    <strong>The honest version:</strong> we don't claim "nothing ever leaves." We claim your <em>raw knowledge base</em> stays behind your firewall, only a <em>de-identified, minimal slice</em> is ever sent, it goes through <em>your own</em> zero-retention API key, and it's <em>never used to train anyone's model</em>. That's a promise we can actually keep.
+  </div>
+</div>
+</section>
+
+<!-- How it works -->
+<section>
+<div class="wrap">
+  <h2>How it works</h2>
+  <ol class="flow">
+    <li><strong>We map your knowledge</strong> — the docs, folders, notes, and records that matter, and the questions you actually ask.</li>
+    <li><strong>We build your private brain</strong> — everything indexed into a local, searchable memory on your hardware (your machine, or a small dedicated box).</li>
+    <li><strong>We connect the AI</strong> — a local model for airtight privacy, and/or your Claude/Codex for speed. You choose per your comfort.</li>
+    <li><strong>We keep it sharp</strong> — a simple way to feed it new material, plus ongoing tuning so it stays accurate as your business grows.</li>
+  </ol>
+</div>
+</section>
+
+<!-- Pricing -->
+<section>
+<div class="wrap">
+  <h2>Simple, done-for-you</h2>
+  <div class="tiers">
+    <div class="tier">
+      <div class="name">Starter Brain</div>
+      <div class="price">$2,500<span> setup</span></div>
+      <div class="who">Solo / small shop</div>
+      <ul>
+        <li>Core document + notes brain</li>
+        <li>Claude/Codex fast mode</li>
+        <li>On your existing machine</li>
+        <li>Training + handoff</li>
+      </ul>
+    </div>
+    <div class="tier mid">
+      <div class="name">Private Brain</div>
+      <div class="price">$6,000<span> setup</span></div>
+      <div class="who">Most businesses</div>
+      <ul>
+        <li>Everything in Starter</li>
+        <li>Local + cloud dual mode</li>
+        <li>Email/records connectors</li>
+        <li>Sensitive-data stays local-only</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="name">On-Prem Appliance</div>
+      <div class="price">Custom</div>
+      <div class="who">Max privacy</div>
+      <ul>
+        <li>Dedicated private box</li>
+        <li>Fully local option, no cloud</li>
+        <li>Multi-user in your office</li>
+        <li>Priority support</li>
+      </ul>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:0.92rem">Plus an optional <strong>$200–1,000/mo</strong> care plan — new material fed in, tuning, and support. Cancel anytime; the brain is yours to keep.</p>
+</div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="wrap">
+    <h2>Own your business's brain</h2>
+    <p>A private AI that knows your business, on your hardware, under your control. Tell us what you're drowning in and we'll show you what it could answer.</p>
+    <a class="btn" href="mailto:raoul.fresno@gmail.com?subject=PrivateMind%20Inquiry">Book a walkthrough</a>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 PrivateMind — your data, your machine, your control.
+</footer>
+
+</body>
+</html>
